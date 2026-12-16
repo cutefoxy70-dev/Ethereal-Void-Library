@@ -213,6 +213,39 @@ dialog[data-dark=true] .page .by,dialog[data-dark=true] .page small,dialog[data-
 footer{font-size:10px;letter-spacing:.16em;color:#888;padding:18px 0 6px;line-height:2.2}
 footer a{color:#ddd}
 
+/* ============ CABINET OF CURIOSITIES (3D) ============ */
+.cabinet{--material:url(oak.jpg);--size:340px auto;position:relative;margin:34px auto 0;padding:14px 14px 0;border-radius:6px 6px 4px 4px;
+  background:linear-gradient(90deg,#0008,transparent 8%,transparent 92%,#0009),var(--material);background-size:auto,var(--size);
+  box-shadow:0 0 0 1px #9a7655,0 0 0 5px #21140f,0 0 0 6px #777,0 18px 40px #000c}
+.cabinet[data-theme=cherry]{--material:url(cherry.jpg)}
+.cabinet[data-theme=cosmic]{--material:url(cosmic.jpg);--size:480px 480px}
+.cabinet[data-theme=black]{--material:linear-gradient(#000,#000);background:#000;box-shadow:0 0 0 1px #fff,0 0 14px #fff6,0 18px 40px #000c}
+.cabinet-title{position:absolute;left:50%;top:-15px;transform:translateX(-50%);margin:0;padding:6px 16px;white-space:nowrap;z-index:2;
+  font:700 11px Cinzel,Georgia,serif;letter-spacing:.24em;color:#2a1c0e;background:linear-gradient(#f0d9a0,#b8935a);border-radius:3px;box-shadow:0 3px 8px #000a,inset 0 0 0 1px #fff6}
+.cabinet[data-theme=black] .cabinet-title{background:#000;color:#fff;border:1px solid #fff;box-shadow:0 0 10px #fff8}
+.niches{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;padding-top:8px}
+.niche{position:relative;margin:0;display:flex;flex-direction:column;align-items:center;padding:0 0 10px;border-radius:60px 60px 3px 3px;overflow:hidden;
+  background:radial-gradient(ellipse 70% 55% at 50% 22%,#ffdf9f2e,transparent 70%),linear-gradient(#0b0806e6,#1a120ce6 70%,#0d0907f2);
+  box-shadow:inset 0 0 0 2px #0008,inset 0 0 0 4px #c5a66c88,inset 0 10px 24px #000c}
+.niche:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;border-radius:inherit;
+  background:linear-gradient(115deg,transparent 30%,#ffffff12 38%,transparent 46%,transparent 62%,#ffffff0a 66%,transparent 70%)}
+.cabinet[data-theme=black] .niche{background:#000;box-shadow:inset 0 0 0 1px #fff,inset 0 0 12px #fff3}
+.cabinet[data-theme=cosmic] .niche{background:radial-gradient(ellipse 70% 55% at 50% 22%,#b9c8ff2a,transparent 70%),linear-gradient(#07061ae6,#120d2ae6)}
+.niche model-viewer{width:100%;height:clamp(150px,17vw,200px);background:transparent;--poster-color:transparent;--progress-bar-color:#d9bd84;cursor:grab}
+.niche model-viewer:active{cursor:grabbing}
+.niche figcaption{position:relative;z-index:2;padding:4px 10px;font:700 9px Cinzel,Georgia,serif;letter-spacing:.16em;color:#2a1c0e;
+  background:linear-gradient(#e8cf94,#a9844c);border-radius:2px;box-shadow:0 2px 4px #0009}
+.cabinet[data-theme=black] .niche figcaption{background:#000;color:#fff;border:1px solid #fff}
+.niche.reserved{justify-content:flex-end}
+.reserved .spot{flex:1;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#d9bd84;font:italic 12px Georgia,serif;
+  background:radial-gradient(ellipse 45% 60% at 50% 30%,#ffe7b52e,transparent 70%)}
+.reserved .spot b{font:400 34px Georgia,serif;text-shadow:0 0 14px #ffd89a99;animation:twinkle 3s ease-in-out infinite}
+.reserved .cushion{width:60%;height:14px;margin:0 auto 10px;border-radius:50%;background:radial-gradient(#7d1f2a,#3c0c12);box-shadow:0 4px 8px #000a}
+@keyframes twinkle{0%,100%{opacity:.55;transform:scale(.92)}50%{opacity:1;transform:scale(1.05)}}
+.cabinet-plank{height:22px;margin:10px -14px 0;background:linear-gradient(180deg,#ffffff22 0 2px,#0001 3px 8px,#0008 9px,#0007 100%),var(--material);background-size:auto,var(--size);border-bottom:3px solid #0009}
+.cabinet[data-theme=black] .cabinet-plank{background:#000;border-top:1px solid #fff}
+.cabinet-hint{margin:10px 0 0;font-size:10px;letter-spacing:.2em;color:#888}
+
 @media(max-width:700px){
   .room{padding-top:78px}
   #shelf{padding:8px 8px 0}
@@ -225,6 +258,8 @@ footer a{color:#ddd}
   .page{padding:22px 18px}
   .page .emblem{font-size:34px;margin:4px 0}
   dialog{max-height:90vh;overflow:auto}
+  .niches{grid-template-columns:repeat(2,1fr)}
+  .niche.reserved{grid-column:1/-1;grid-row:1;min-height:150px}
   .book-tools{position:sticky;top:0;z-index:2;justify-content:flex-end;margin-bottom:8px}
 }
 @media(prefers-reduced-motion:reduce){
@@ -273,6 +308,19 @@ footer a{color:#ddd}
     <canvas class="dust" id="dust" aria-hidden="true"></canvas>
   </section>
 
+  <section class="cabinet" id="cabinet" data-theme="oak" aria-label="Cabinet of curiosities">
+    <p class="cabinet-title">✦ CABINET OF CURIOSITIES ✦</p>
+    <div class="niches">
+      <figure class="niche"><model-viewer src="models/oil-lamp.glb" alt="A vintage brass oil lamp" auto-rotate rotation-per-second="14deg" auto-rotate-delay="0" camera-controls disable-zoom disable-pan interaction-prompt="none" shadow-intensity="1" exposure="1.15" camera-orbit="25deg 78deg auto" loading="lazy"></model-viewer><figcaption>OIL LAMP</figcaption></figure>
+      <figure class="niche"><model-viewer src="models/books.glb" alt="A set of old encyclopedia books" auto-rotate rotation-per-second="-12deg" auto-rotate-delay="0" camera-controls disable-zoom disable-pan interaction-prompt="none" shadow-intensity="1" exposure="1.15" camera-orbit="-30deg 72deg auto" loading="lazy"></model-viewer><figcaption>OLD VOLUMES</figcaption></figure>
+      <figure class="niche reserved"><div class="spot"><b>✦</b>Reserved for Vail</div><div class="cushion"></div><figcaption>COMING SOON</figcaption></figure>
+      <figure class="niche"><model-viewer src="models/clock.glb" alt="An antique mantel clock" auto-rotate rotation-per-second="12deg" auto-rotate-delay="0" camera-controls disable-zoom disable-pan interaction-prompt="none" shadow-intensity="1" exposure="1.15" camera-orbit="20deg 78deg auto" loading="lazy"></model-viewer><figcaption>MANTEL CLOCK</figcaption></figure>
+      <figure class="niche"><model-viewer src="models/candlestick.glb" alt="A carved wooden candlestick" auto-rotate rotation-per-second="-14deg" auto-rotate-delay="0" camera-controls disable-zoom disable-pan interaction-prompt="none" shadow-intensity="1" exposure="1.2" camera-orbit="0deg 78deg auto" loading="lazy"></model-viewer><figcaption>CANDLESTICK</figcaption></figure>
+    </div>
+    <div class="cabinet-plank" aria-hidden="true"></div>
+  </section>
+  <p class="cabinet-hint">DRAG A CURIOSITY TO TURN IT</p>
+
   <section class="radio-zone">
     <aside class="radio" id="radio" aria-label="Library radio">
       <svg class="speaker" viewBox="0 0 120 75" aria-hidden="true"><defs><pattern id="mesh" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="4" fill="#211a13"/><circle cx="2" cy="2" r="1" fill="#a88c59"/></pattern></defs><path d="M10 15 L36 34 L60 7 L84 34 L110 15 L99 64 H21 Z" fill="url(#mesh)" stroke="#c5a66c" stroke-width="4"/></svg>
@@ -304,7 +352,7 @@ footer a{color:#ddd}
     </section>
   </section>
 
-  <footer>ETHEREAL STORY CONTROL AGENCY · CH<br>Music: “Piano Pack Vol.1” by <a href="https://dtchords.itch.io/piano-pack-vol1" target="_blank" rel="noopener noreferrer">DTChords</a>, licensed <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Station names added by the Void Library.<br>Ambience sounds from Pixabay (rain by DonRain, fire by Universfield, wind &amp; ethereal bell by freesound_community). Textures: Poly Haven &amp; ambientCG (CC0). Font: Cinzel (SIL Open Font License).<br><a href="https://katinavoid.carrd.co/">Return to the Ethereal Void</a></footer>
+  <footer>ETHEREAL STORY CONTROL AGENCY · CH<br>Music: “Piano Pack Vol.1” by <a href="https://dtchords.itch.io/piano-pack-vol1" target="_blank" rel="noopener noreferrer">DTChords</a>, licensed <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Station names added by the Void Library.<br>Ambience sounds from Pixabay (rain by DonRain, fire by Universfield, wind &amp; ethereal bell by freesound_community). Textures &amp; 3D models (oil lamp, candlestick, encyclopedia set, mantel clock): Poly Haven &amp; ambientCG (CC0). Font: Cinzel (SIL Open Font License).<br><a href="https://katinavoid.carrd.co/">Return to the Ethereal Void</a></footer>
 </div>
 
 <dialog id="details" aria-label="Book details">
@@ -328,6 +376,7 @@ footer a{color:#ddd}
   </div>
 </dialog>
 
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.1.0/dist/model-viewer.min.js"></script>
 <script>
 /* ---------- BOOKS: edit this list when stories are ready ---------- */
 const BOOKS=[
@@ -412,7 +461,7 @@ requestAnimationFrame(frame);
 
 /* shelf finish */
 const swatches=[...document.querySelectorAll('.swatch')];
-function setTheme(v){shelf.dataset.theme=v;swatches.forEach(s=>s.setAttribute('aria-pressed',String(s.dataset.v===v)));try{localStorage.setItem('void-theme',v)}catch(e){}}
+function setTheme(v){shelf.dataset.theme=v;document.getElementById('cabinet').dataset.theme=v;swatches.forEach(s=>s.setAttribute('aria-pressed',String(s.dataset.v===v)));try{localStorage.setItem('void-theme',v)}catch(e){}}
 swatches.forEach(s=>s.onclick=()=>setTheme(s.dataset.v));
 let saved='oak';try{const t=localStorage.getItem('void-theme');if(['oak','cherry','black','cosmic'].includes(t))saved=t}catch(e){}
 setTheme(saved);
