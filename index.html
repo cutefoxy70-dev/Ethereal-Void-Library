@@ -113,16 +113,12 @@ h1 .crown{color:#d9bd84;text-shadow:0 0 14px #d9bd8488}
 
 /* ============ SHELF DECORATIONS ============ */
 .decor{position:relative;flex:0 0 auto;align-self:flex-end;display:flex;align-items:flex-end;justify-content:center;pointer-events:none}
-.decor svg{position:relative;display:block;width:clamp(40px,6vw,74px);height:auto;filter:drop-shadow(4px 4px 5px #000c)}
-.decor.wide svg{width:clamp(56px,8.4vw,104px)}
+.decor model-viewer{display:block;width:calc(var(--dw)*var(--k,1));height:calc(var(--dh)*var(--k,1));margin-bottom:calc(var(--dh)*var(--k,1)*var(--sink,-.1));background:transparent;--poster-color:transparent;--progress-bar-height:0;
+  filter:drop-shadow(3px 4px 4px #000b) sepia(.12) saturate(1.05)}
 .decor.lit:before,.decor.orb:before{content:"";position:absolute;left:50%;top:-10%;width:340%;aspect-ratio:1;transform:translate(-50%,-30%);border-radius:50%;
   background:radial-gradient(circle,#ffc96a55,#ffb54a1c 35%,transparent 65%);animation:halo 2.4s ease-in-out infinite alternate}
 .decor.orb:before{top:5%;width:260%;background:radial-gradient(circle,#b49bff44,#7b5cff14 40%,transparent 65%);animation-duration:4s}
 @keyframes halo{0%{opacity:.75;transform:translate(-50%,-30%) scale(.96)}45%{opacity:1}100%{opacity:.85;transform:translate(-50%,-30%) scale(1.04)}}
-.flame{transform-box:fill-box;transform-origin:50% 100%;animation:burn 1.3s ease-in-out infinite alternate}
-.flame.in{animation-duration:.9s}
-@keyframes burn{0%{transform:scale(1,1) skewX(0)}30%{transform:scale(.92,1.1) skewX(4deg)}60%{transform:scale(1.03,.95) skewX(-3deg)}100%{transform:scale(.97,1.05) skewX(2deg)}}
-.leaves{transform-box:fill-box;transform-origin:50% 100%;animation:leaf 7s ease-in-out infinite}
 @keyframes leaf{50%{transform:rotate(2deg)}}
 .mist{transform-box:fill-box;transform-origin:50% 50%;animation:spin 14s linear infinite}
 .mist.b{animation-duration:9s;animation-direction:reverse}
@@ -213,44 +209,12 @@ dialog[data-dark=true] .page .by,dialog[data-dark=true] .page small,dialog[data-
 footer{font-size:10px;letter-spacing:.16em;color:#888;padding:18px 0 6px;line-height:2.2}
 footer a{color:#ddd}
 
-/* ============ CABINET OF CURIOSITIES (3D) ============ */
-.cabinet{--material:url(oak.jpg);--size:340px auto;position:relative;margin:34px auto 0;padding:14px 14px 0;border-radius:6px 6px 4px 4px;
-  background:linear-gradient(90deg,#0008,transparent 8%,transparent 92%,#0009),var(--material);background-size:auto,var(--size);
-  box-shadow:0 0 0 1px #9a7655,0 0 0 5px #21140f,0 0 0 6px #777,0 18px 40px #000c}
-.cabinet[data-theme=cherry]{--material:url(cherry.jpg)}
-.cabinet[data-theme=cosmic]{--material:url(cosmic.jpg);--size:480px 480px}
-.cabinet[data-theme=black]{--material:linear-gradient(#000,#000);background:#000;box-shadow:0 0 0 1px #fff,0 0 14px #fff6,0 18px 40px #000c}
-.cabinet-title{position:absolute;left:50%;top:-15px;transform:translateX(-50%);margin:0;padding:6px 16px;white-space:nowrap;z-index:2;
-  font:700 11px Cinzel,Georgia,serif;letter-spacing:.24em;color:#2a1c0e;background:linear-gradient(#f0d9a0,#b8935a);border-radius:3px;box-shadow:0 3px 8px #000a,inset 0 0 0 1px #fff6}
-.cabinet[data-theme=black] .cabinet-title{background:#000;color:#fff;border:1px solid #fff;box-shadow:0 0 10px #fff8}
-.niches{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;padding-top:8px}
-.niche{position:relative;margin:0;display:flex;flex-direction:column;align-items:center;padding:0 0 10px;border-radius:60px 60px 3px 3px;overflow:hidden;
-  background:radial-gradient(ellipse 70% 55% at 50% 22%,#ffdf9f2e,transparent 70%),linear-gradient(#0b0806e6,#1a120ce6 70%,#0d0907f2);
-  box-shadow:inset 0 0 0 2px #0008,inset 0 0 0 4px #c5a66c88,inset 0 10px 24px #000c}
-.niche:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;border-radius:inherit;
-  background:linear-gradient(115deg,transparent 30%,#ffffff12 38%,transparent 46%,transparent 62%,#ffffff0a 66%,transparent 70%)}
-.cabinet[data-theme=black] .niche{background:#000;box-shadow:inset 0 0 0 1px #fff,inset 0 0 12px #fff3}
-.cabinet[data-theme=cosmic] .niche{background:radial-gradient(ellipse 70% 55% at 50% 22%,#b9c8ff2a,transparent 70%),linear-gradient(#07061ae6,#120d2ae6)}
-.niche model-viewer{width:100%;height:clamp(150px,17vw,200px);background:transparent;--poster-color:transparent;--progress-bar-color:#d9bd84;cursor:grab}
-.niche model-viewer:active{cursor:grabbing}
-.niche figcaption{position:relative;z-index:2;padding:4px 10px;font:700 9px Cinzel,Georgia,serif;letter-spacing:.16em;color:#2a1c0e;
-  background:linear-gradient(#e8cf94,#a9844c);border-radius:2px;box-shadow:0 2px 4px #0009}
-.cabinet[data-theme=black] .niche figcaption{background:#000;color:#fff;border:1px solid #fff}
-.niche.reserved{justify-content:flex-end}
-.reserved .spot{flex:1;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#d9bd84;font:italic 12px Georgia,serif;
-  background:radial-gradient(ellipse 45% 60% at 50% 30%,#ffe7b52e,transparent 70%)}
-.reserved .spot b{font:400 34px Georgia,serif;text-shadow:0 0 14px #ffd89a99;animation:twinkle 3s ease-in-out infinite}
-.reserved .cushion{width:60%;height:14px;margin:0 auto 10px;border-radius:50%;background:radial-gradient(#7d1f2a,#3c0c12);box-shadow:0 4px 8px #000a}
-@keyframes twinkle{0%,100%{opacity:.55;transform:scale(.92)}50%{opacity:1;transform:scale(1.05)}}
-.cabinet-plank{height:22px;margin:10px -14px 0;background:linear-gradient(180deg,#ffffff22 0 2px,#0001 3px 8px,#0008 9px,#0007 100%),var(--material);background-size:auto,var(--size);border-bottom:3px solid #0009}
-.cabinet[data-theme=black] .cabinet-plank{background:#000;border-top:1px solid #fff}
-.cabinet-hint{margin:10px 0 0;font-size:10px;letter-spacing:.2em;color:#888}
-
 @media(max-width:700px){
   .room{padding-top:78px}
   #shelf{padding:8px 8px 0}
   .shelf-row{padding:20px 6px 0;gap:6px}
   .book{--w:96px;padding:9px 4px 9px 11px;--tilt:0deg!important}
+  .decor{--k:.62}
   .shelf-plank{height:22px;margin-left:-4px;margin-right:-4px}
   .open-book{grid-template-columns:1fr}
   .page.left{border-radius:4px 4px 0 0;min-height:0;box-shadow:inset 0 -14px 18px -12px #0007}
@@ -258,8 +222,6 @@ footer a{color:#ddd}
   .page{padding:22px 18px}
   .page .emblem{font-size:34px;margin:4px 0}
   dialog{max-height:90vh;overflow:auto}
-  .niches{grid-template-columns:repeat(2,1fr)}
-  .niche.reserved{grid-column:1/-1;grid-row:1;min-height:150px}
   .book-tools{position:sticky;top:0;z-index:2;justify-content:flex-end;margin-bottom:8px}
 }
 @media(prefers-reduced-motion:reduce){
@@ -308,18 +270,6 @@ footer a{color:#ddd}
     <canvas class="dust" id="dust" aria-hidden="true"></canvas>
   </section>
 
-  <section class="cabinet" id="cabinet" data-theme="oak" aria-label="Cabinet of curiosities">
-    <p class="cabinet-title">✦ CABINET OF CURIOSITIES ✦</p>
-    <div class="niches">
-      <figure class="niche"><model-viewer src="models/oil-lamp.glb" alt="A vintage brass oil lamp" auto-rotate rotation-per-second="14deg" auto-rotate-delay="0" camera-controls disable-zoom disable-pan interaction-prompt="none" shadow-intensity="1" exposure="1.15" camera-orbit="25deg 78deg auto" loading="lazy"></model-viewer><figcaption>OIL LAMP</figcaption></figure>
-      <figure class="niche"><model-viewer src="models/books.glb" alt="A set of old encyclopedia books" auto-rotate rotation-per-second="-12deg" auto-rotate-delay="0" camera-controls disable-zoom disable-pan interaction-prompt="none" shadow-intensity="1" exposure="1.15" camera-orbit="-30deg 72deg auto" loading="lazy"></model-viewer><figcaption>OLD VOLUMES</figcaption></figure>
-      <figure class="niche reserved"><div class="spot"><b>✦</b>Reserved for Vail</div><div class="cushion"></div><figcaption>COMING SOON</figcaption></figure>
-      <figure class="niche"><model-viewer src="models/clock.glb" alt="An antique mantel clock" auto-rotate rotation-per-second="12deg" auto-rotate-delay="0" camera-controls disable-zoom disable-pan interaction-prompt="none" shadow-intensity="1" exposure="1.15" camera-orbit="20deg 78deg auto" loading="lazy"></model-viewer><figcaption>MANTEL CLOCK</figcaption></figure>
-      <figure class="niche"><model-viewer src="models/candlestick.glb" alt="A carved wooden candlestick" auto-rotate rotation-per-second="-14deg" auto-rotate-delay="0" camera-controls disable-zoom disable-pan interaction-prompt="none" shadow-intensity="1" exposure="1.2" camera-orbit="0deg 78deg auto" loading="lazy"></model-viewer><figcaption>CANDLESTICK</figcaption></figure>
-    </div>
-    <div class="cabinet-plank" aria-hidden="true"></div>
-  </section>
-  <p class="cabinet-hint">DRAG A CURIOSITY TO TURN IT</p>
 
   <section class="radio-zone">
     <aside class="radio" id="radio" aria-label="Library radio">
@@ -352,7 +302,7 @@ footer a{color:#ddd}
     </section>
   </section>
 
-  <footer>ETHEREAL STORY CONTROL AGENCY · CH<br>Music: “Piano Pack Vol.1” by <a href="https://dtchords.itch.io/piano-pack-vol1" target="_blank" rel="noopener noreferrer">DTChords</a>, licensed <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Station names added by the Void Library.<br>Ambience sounds from Pixabay (rain by DonRain, fire by Universfield, wind &amp; ethereal bell by freesound_community). Textures &amp; 3D models (oil lamp, candlestick, encyclopedia set, mantel clock): Poly Haven &amp; ambientCG (CC0). Font: Cinzel (SIL Open Font License).<br><a href="https://katinavoid.carrd.co/">Return to the Ethereal Void</a></footer>
+  <footer>ETHEREAL STORY CONTROL AGENCY · CH<br>Music: “Piano Pack Vol.1” by <a href="https://dtchords.itch.io/piano-pack-vol1" target="_blank" rel="noopener noreferrer">DTChords</a>, licensed <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Station names added by the Void Library.<br>Ambience sounds from Pixabay (rain by DonRain, fire by Universfield, wind &amp; ethereal bell by freesound_community). Textures: Poly Haven &amp; ambientCG (CC0). 3D shelf ornaments: Fantasy Props MegaKit by Quaternius and House Plants by Tiny Treats / Isa Lousberg (CC0). Font: Cinzel (SIL Open Font License).<br><a href="https://katinavoid.carrd.co/">Return to the Ethereal Void</a></footer>
 </div>
 
 <dialog id="details" aria-label="Book details">
@@ -395,13 +345,27 @@ const BOOKS=[
 ];
 
 /* little hand-drawn shelf ornaments */
-const DECOR=[
-{c:'lit',s:`<svg viewBox="0 0 60 130"><defs><linearGradient id="cb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6e5426"/><stop offset="0.35" stop-color="#f3d98f"/><stop offset="0.55" stop-color="#c9a24f"/><stop offset="1" stop-color="#5e461d"/></linearGradient><linearGradient id="cw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b9a585"/><stop offset="0.3" stop-color="#fff7e6"/><stop offset="0.6" stop-color="#f0e3c8"/><stop offset="1" stop-color="#a99470"/></linearGradient><radialGradient id="cf" cx="50%" cy="70%" r="60%"><stop offset="0" stop-color="#fffbe8"/><stop offset=".35" stop-color="#ffd970"/><stop offset=".75" stop-color="#ff9a2e"/><stop offset="1" stop-color="#ff7a1a" stop-opacity="0"/></radialGradient></defs><g class="flame"><path d="M30 6 C35 16 39 22 37 30 C35.5 36 24.5 36 23 30 C21 22 26 16 30 6Z" fill="url(#cf)"/></g><g class="flame in"><path d="M30 17 C32 22 33.5 26 32.5 30 C31.8 33 28.2 33 27.5 30 C26.5 26 28 22 30 17Z" fill="#fffdf2"/><ellipse cx="30" cy="32" rx="2" ry="1.6" fill="#6aa8ff" opacity=".7"/></g><path d="M30 30 v6" stroke="#2b1d12" stroke-width="1.4"/><path d="M21 40 Q21 36 30 36 Q39 36 39 40 V104 H21Z" fill="url(#cw)"/><path d="M21 40 Q30 44 39 40 Q38 47 36 49 Q35 55 33.5 49 Q32 45 28 46 Q26 52 24.5 47 Q23 43 21 44Z" fill="#fffaf0"/><ellipse cx="30" cy="39.5" rx="7" ry="2.2" fill="#f6ead2"/><path d="M14 104 H46 L44 109 H16Z" fill="url(#cb)"/><path d="M26 109 H34 L35 116 H25Z" fill="url(#cb)"/><ellipse cx="30" cy="121" rx="22" ry="5" fill="#3b2a12"/><ellipse cx="30" cy="119" rx="22" ry="5" fill="url(#cb)"/><path d="M50 118 q9 -2 7 -9 q-2 -5 -7 -2" fill="none" stroke="url(#cb)" stroke-width="2.6" stroke-linecap="round"/></svg>`},
-{c:'',s:`<svg viewBox="0 0 90 120"><defs><linearGradient id="lf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7fb26a"/><stop offset="1" stop-color="#2f5a2b"/></linearGradient><linearGradient id="lf2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9cc98a"/><stop offset="1" stop-color="#3d6e35"/></linearGradient><linearGradient id="tc" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7a3d22"/><stop offset="0.3" stop-color="#c9774a"/><stop offset="0.6" stop-color="#b0603a"/><stop offset="1" stop-color="#5e2d18"/></linearGradient></defs><g class="leaves"><path d="M45 72 C30 60 14 54 6 36 C22 36 38 48 45 72Z" fill="url(#lf)"/><path d="M45 72 C32 60 20 52 8 38" stroke="#bfe0a8" stroke-width=".8" fill="none" opacity=".6"/><path d="M45 72 C58 58 76 52 86 30 C68 32 52 46 45 72Z" fill="url(#lf)"/><path d="M45 72 C58 58 72 48 84 32" stroke="#bfe0a8" stroke-width=".8" fill="none" opacity=".6"/><path d="M45 72 C38 50 36 26 46 6 C54 26 52 50 45 72Z" fill="url(#lf2)"/><path d="M45 70 C44 50 44 28 46 8" stroke="#d6f0c4" stroke-width=".9" fill="none" opacity=".7"/><path d="M45 72 C34 54 22 40 24 20 C36 30 42 48 45 72Z" fill="url(#lf2)"/><path d="M45 72 C56 54 66 42 66 22 C54 32 48 50 45 72Z" fill="url(#lf2)"/><path d="M44 74 C30 80 16 88 12 102 C26 98 38 88 44 74Z" fill="url(#lf)"/></g><path d="M22 76 H68 L62 116 H28Z" fill="url(#tc)"/><rect x="19" y="70" width="52" height="10" rx="2" fill="url(#tc)"/><rect x="19" y="70" width="52" height="2.5" rx="1" fill="#e8a07a" opacity=".6"/><ellipse cx="45" cy="72" rx="23" ry="2.5" fill="#3a2516"/></svg>`},
-{c:'orb',s:`<svg viewBox="0 0 70 100"><defs><radialGradient id="ob" cx="42%" cy="38%" r="62%"><stop offset="0" stop-color="#d9ccff"/><stop offset=".35" stop-color="#7c62d6"/><stop offset=".8" stop-color="#2a1a5e"/><stop offset="1" stop-color="#140c33"/></radialGradient><radialGradient id="om" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#c7b8ff" stop-opacity="0"/></radialGradient><linearGradient id="ob2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6e5426"/><stop offset="0.35" stop-color="#f3d98f"/><stop offset="0.55" stop-color="#c9a24f"/><stop offset="1" stop-color="#5e461d"/></linearGradient><clipPath id="oc"><circle cx="35" cy="38" r="26"/></clipPath></defs><circle cx="35" cy="38" r="26" fill="url(#ob)"/><g clip-path="url(#oc)"><ellipse class="mist" cx="33" cy="40" rx="20" ry="7" fill="url(#om)" opacity=".6"/><ellipse class="mist b" cx="38" cy="36" rx="14" ry="5" fill="url(#om)" opacity=".5"/><circle class="twk" cx="25" cy="44" r="1" fill="#fff"/><circle class="twk b" cx="44" cy="30" r="1.2" fill="#fff"/><circle class="twk" cx="40" cy="50" r=".8" fill="#fff"/></g><ellipse cx="26" cy="27" rx="8" ry="5" fill="#fff" opacity=".35" transform="rotate(-30 26 27)"/><circle cx="35" cy="38" r="26" fill="none" stroke="#e7defe" stroke-opacity=".35"/><path d="M14 60 Q35 70 56 60 L52 74 Q35 80 18 74Z" fill="url(#ob2)"/><path d="M18 74 L10 92 M52 74 L60 92 M35 79 V93" stroke="url(#ob2)" stroke-width="4" stroke-linecap="round"/><ellipse cx="35" cy="94" rx="28" ry="4" fill="#4a3417"/><ellipse cx="35" cy="92" rx="28" ry="4" fill="url(#ob2)"/></svg>`},
-{c:'',s:`<svg viewBox="0 0 56 110"><defs><linearGradient id="hw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3a2112"/><stop offset="0.35" stop-color="#9a6a40"/><stop offset="0.6" stop-color="#7a4f2c"/><stop offset="1" stop-color="#2e190c"/></linearGradient><linearGradient id="hg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff10"/><stop offset="0.3" stop-color="#ffffff40"/><stop offset="0.5" stop-color="#ffffff12"/><stop offset="1" stop-color="#ffffff08"/></linearGradient><clipPath id="ht"><path d="M12 14 H44 C44 34 30 44 29 54 H27 C26 44 12 34 12 14Z"/></clipPath><clipPath id="hb"><path d="M27 56 H29 C30 66 44 76 44 96 H12 C12 76 26 66 27 56Z"/></clipPath></defs><g clip-path="url(#ht)"><rect x="10" y="30" width="36" height="26" fill="#e6c27d"><animate attributeName="y" values="26;50;26" keyTimes="0;.98;1" dur="40s" repeatCount="indefinite"/></rect></g><g clip-path="url(#hb)"><path fill="#e6c27d"><animate attributeName="d" values="M8 98 L48 98 L48 96 C40 94 34 92 28 90 C22 92 16 94 8 96Z;M8 98 L48 98 L48 86 C40 80 34 70 28 66 C22 70 16 80 8 86Z;M8 98 L48 98 L48 96 C40 94 34 92 28 90 C22 92 16 94 8 96Z" keyTimes="0;.98;1" dur="40s" repeatCount="indefinite"/></path></g><path class="stream" d="M28 54 V92" stroke="#e6c27d" stroke-width="1.2"/><path d="M12 14 H44 C44 34 30 44 29 55 C30 66 44 76 44 96 H12 C12 76 26 66 27 55 C26 44 12 34 12 14Z" fill="url(#hg)" stroke="#f4ecdc" stroke-opacity=".55"/><path d="M16 18 C17 30 22 38 25 44" stroke="#fff" stroke-opacity=".5" stroke-width="1.5" fill="none" stroke-linecap="round"/><rect x="5" y="6" width="46" height="9" rx="3" fill="url(#hw)"/><rect x="5" y="95" width="46" height="9" rx="3" fill="url(#hw)"/><rect x="7" y="15" width="4" height="80" rx="2" fill="url(#hw)"/><rect x="45" y="15" width="4" height="80" rx="2" fill="url(#hw)"/></svg>`},
-{c:'wide',s:`<svg viewBox="0 0 100 80"><defs><pattern id="pg" width="7" height="2" patternUnits="userSpaceOnUse"><rect width="7" height="2" fill="#efe3c6"/><rect y="1.4" width="7" height=".5" fill="#c8b48c"/></pattern><linearGradient id="cup" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b9b2a4"/><stop offset="0.4" stop-color="#fbf8f1"/><stop offset="1" stop-color="#a49d8e"/></linearGradient></defs><rect x="4" y="64" width="86" height="13" rx="2" fill="#5b2a2a"/><rect x="82" y="66" width="7" height="9" fill="url(#pg)"/><rect x="4" y="64" width="86" height="2" fill="#ffffff22"/><rect x="10" y="65" width="3" height="11" fill="#c9a95f"/><rect x="16" y="65" width="2" height="11" fill="#c9a95f"/><rect x="4" y="75" width="86" height="2" fill="#3b1717"/><rect x="10" y="51" width="78" height="13" rx="2" fill="#26384a"/><rect x="80" y="53" width="7" height="9" fill="url(#pg)"/><rect x="10" y="51" width="78" height="2" fill="#ffffff22"/><rect x="16" y="52" width="3" height="11" fill="#c9d3d8"/><rect x="22" y="52" width="2" height="11" fill="#c9d3d8"/><rect x="10" y="62" width="78" height="2" fill="#172431"/><rect x="6" y="38" width="82" height="13" rx="2" fill="#45432c"/><rect x="80" y="40" width="7" height="9" fill="url(#pg)"/><rect x="6" y="38" width="82" height="2" fill="#ffffff22"/><rect x="12" y="39" width="3" height="11" fill="#c9a95f"/><rect x="18" y="39" width="2" height="11" fill="#c9a95f"/><rect x="6" y="49" width="82" height="2" fill="#2c2b1b"/><path class="steam" d="M40 26 q-4 -6 0 -11 q4 -5 0 -10"/><path class="steam b" d="M48 26 q-4 -6 0 -11 q4 -5 0 -10"/><path d="M33 24 H55 L52 37 H36Z" fill="url(#cup)"/><path d="M55 27 q8 0 6 5 q-2 4 -8 3" fill="none" stroke="#d8d2c4" stroke-width="2.4"/><ellipse cx="44" cy="24.5" rx="11" ry="2.2" fill="#6b4226"/><ellipse cx="44" cy="38" rx="15" ry="2" fill="#e6e0d2"/></svg>`}
-];
+/* 3D shelf ornaments: Quaternius Fantasy Props + Tiny Treats House Plants (CC0) */
+const DECOR={
+  candelabra:{src:'models/candelabra.glb',c:'lit',w:112,h:164,orbit:'15deg 82deg'},
+  plant:{src:'models/plant.glb',c:'',w:116,h:152,orbit:'-20deg 80deg'},
+  stack:{src:'models/book-stack.glb',c:'',w:124,h:112,orbit:'-28deg 76deg'},
+  potion:{src:'models/potion.glb',c:'orb',w:86,h:128,orbit:'20deg 80deg',exp:1.5},
+  cacti:{src:'models/cacti.glb',c:'',w:112,h:88,orbit:'10deg 72deg'}
+};
+const decorEls={};
+function decor(name){
+  if(decorEls[name])return decorEls[name];
+  const o=DECOR[name],d=document.createElement('div');
+  d.className='decor '+o.c;d.setAttribute('aria-hidden','true');d.style.cssText=`--dw:${o.w}px;--dh:${o.h}px`;
+  d.innerHTML=`<model-viewer src="${o.src}" camera-orbit="${o.orbit} auto" bounds="tight" field-of-view="22deg" interaction-prompt="none" disable-tap environment-image="neutral" exposure="${o.exp||1.1}" loading="eager" shadow-intensity=".9" shadow-softness=".8"></model-viewer>`;
+  return decorEls[name]=d;
+}
+/* where each ornament sits on each shelf: [name, slot] (slot = index among the books, or 'end') */
+const LAYOUT={
+  6:[[['candelabra',0],['plant','end']],[['stack',0],['potion',3],['cacti','end']]],
+  3:[[['candelabra','end']],[['plant',0]],[['potion',2]],[['stack','end']]]
+};
 
 const shelf=document.getElementById('shelf'),booksEl=document.getElementById('books'),details=document.getElementById('details');
 
@@ -424,9 +388,8 @@ function arrange(){
   for(let i=0,r=0;i<bookEls.length;i+=cols,r++){
     const row=document.createElement('div');row.className='shelf-row';
     const items=bookEls.slice(i,i+cols);
-    const d=document.createElement('div');d.className='decor '+DECOR[r%DECOR.length].c;d.setAttribute('aria-hidden','true');d.innerHTML=DECOR[r%DECOR.length].s;
-    const pos=[cols,0,Math.ceil(cols/2),cols][r%4];
-    items.splice(pos,0,d);
+    const spots=(LAYOUT[cols][r]||[]).slice().sort((x,y)=>(y[1]==='end'?99:y[1])-(x[1]==='end'?99:x[1]));
+    for(const [name,pos] of spots)items.splice(pos==='end'?items.length:pos,0,decor(name));
     row.append(...items);
     const plank=document.createElement('div');plank.className='shelf-plank';plank.setAttribute('aria-hidden','true');
     booksEl.append(row,plank);
@@ -461,7 +424,7 @@ requestAnimationFrame(frame);
 
 /* shelf finish */
 const swatches=[...document.querySelectorAll('.swatch')];
-function setTheme(v){shelf.dataset.theme=v;document.getElementById('cabinet').dataset.theme=v;swatches.forEach(s=>s.setAttribute('aria-pressed',String(s.dataset.v===v)));try{localStorage.setItem('void-theme',v)}catch(e){}}
+function setTheme(v){shelf.dataset.theme=v;swatches.forEach(s=>s.setAttribute('aria-pressed',String(s.dataset.v===v)));try{localStorage.setItem('void-theme',v)}catch(e){}}
 swatches.forEach(s=>s.onclick=()=>setTheme(s.dataset.v));
 let saved='oak';try{const t=localStorage.getItem('void-theme');if(['oak','cherry','black','cosmic'].includes(t))saved=t}catch(e){}
 setTheme(saved);
