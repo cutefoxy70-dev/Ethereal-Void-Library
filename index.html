@@ -261,7 +261,7 @@ footer a{color:#ddd}
     </aside>
   </section>
 
-  <footer>ETHEREAL STORY CONTROL AGENCY · CH<br>Music by <a href="https://ych.commishes.com/user/acalacon/" target="_blank" rel="noopener noreferrer">AcalaconMusic</a><br><a href="https://katinavoid.carrd.co/">Return to the Ethereal Void</a></footer>
+  <footer>ETHEREAL STORY CONTROL AGENCY · CH<br>Music: “Piano Pack Vol.1” by <a href="https://dtchords.itch.io/piano-pack-vol1" target="_blank" rel="noopener noreferrer">DTChords</a>, licensed <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Station names added by the Void Library.<br><a href="https://katinavoid.carrd.co/">Return to the Ethereal Void</a></footer>
 </div>
 
 <dialog id="details" aria-label="Book details">
@@ -366,12 +366,17 @@ details.addEventListener('click',e=>{if(e.target===details)details.close()});
 
 /* ---------- RADIO: edit this list to add stations ---------- */
 const TRACKS=[
-  {name:'Library Theme',credit:'',src:'radio.m4a'},
-  {name:'Ethereal Void · I',credit:'AcalaconMusic',src:'music/void-one.mp3'},
-  {name:'Ethereal Void · I (Reprise)',credit:'AcalaconMusic',src:'music/void-one-b.mp3'},
-  {name:'Ethereal Void · II',credit:'AcalaconMusic',src:'music/void-two.mp3'},
-  {name:'Ethereal Void · C',credit:'AcalaconMusic',src:'music/void-c.mp3'},
-  {name:'Ethereal Void · Interlude',credit:'AcalaconMusic',src:'music/void-short.mp3'}
+  {name:'Lamplight',file:'Piano 1',src:'music/piano-1.mp3'},
+  {name:'First Page',file:'Piano 2',src:'music/piano-2.mp3'},
+  {name:'Quiet Stacks',file:'Piano 3',src:'music/piano-3.mp3'},
+  {name:'Rain on the Window',file:'Piano 4',src:'music/piano-4.mp3'},
+  {name:'Ink & Candle',file:'Piano 5',src:'music/piano-5.mp3'},
+  {name:'Dust in the Light',file:'Piano 6',src:'music/piano-6.mp3'},
+  {name:'Turning Pages',file:'Piano 7',src:'music/piano-7.mp3'},
+  {name:'Night Reading',file:'Piano 8',src:'music/piano-8.mp3'},
+  {name:'The Last Chapter',file:'Piano 9',src:'music/piano-9.mp3'},
+  {name:'Bookmark',file:'Piano 10',src:'music/piano-10.mp3'},
+  {name:'Closing Time',file:'Piano 11',src:'music/piano-11.mp3'}
 ];
 const audio=document.getElementById('audio'),radio=document.getElementById('radio'),play=document.getElementById('play'),
   status=document.getElementById('status'),needle=document.getElementById('needle'),
@@ -382,7 +387,7 @@ function tune(i,autoplay){
   cur=(i+TRACKS.length)%TRACKS.length;const t=TRACKS[cur];
   audio.src=t.src;
   nameEl.textContent=`Station ${cur+1} — ${t.name}`;
-  creditEl.textContent=t.credit?`by ${t.credit}`:'';
+  creditEl.innerHTML=`“${t.file}” by DTChords · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>`;
   needle.style.left=(8+cur*(84/(TRACKS.length-1)))+'%';
   if(autoplay)audio.play().catch(()=>status.textContent='PLAYBACK UNAVAILABLE');
 }
