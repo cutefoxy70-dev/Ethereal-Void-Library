@@ -113,8 +113,12 @@ h1 .crown{color:#d9bd84;text-shadow:0 0 14px #d9bd8488}
 
 /* ============ SHELF DECORATIONS ============ */
 .decor{position:relative;flex:0 0 auto;align-self:flex-end;display:flex;align-items:flex-end;justify-content:center;pointer-events:none}
-.decor model-viewer{display:block;width:calc(var(--dw)*var(--k,1));height:calc(var(--dh)*var(--k,1));margin-bottom:calc(var(--dh)*var(--k,1)*var(--sink,-.1));background:transparent;--poster-color:transparent;--progress-bar-height:0;
-  filter:drop-shadow(3px 4px 4px #000b) sepia(.12) saturate(1.05)}
+.decor img{display:block;width:calc(var(--dw)*var(--k,1));height:auto;filter:drop-shadow(3px 3px 3px #000a)}
+.decor .line{display:none}
+#shelf[data-theme=black] .decor .paint{display:none}
+#shelf[data-theme=black] .decor .line{display:block;filter:drop-shadow(0 0 3px #fff9)}
+#shelf[data-theme=black] .decor.lit:before{background:radial-gradient(circle,#ffffff33,#ffffff0d 35%,transparent 65%)}
+#shelf[data-theme=black] .decor.orb:before{background:radial-gradient(circle,#ffffff26,transparent 60%)}
 .decor.lit:before,.decor.orb:before{content:"";position:absolute;left:50%;top:-10%;width:340%;aspect-ratio:1;transform:translate(-50%,-30%);border-radius:50%;
   background:radial-gradient(circle,#ffc96a55,#ffb54a1c 35%,transparent 65%);animation:halo 2.4s ease-in-out infinite alternate}
 .decor.orb:before{top:5%;width:260%;background:radial-gradient(circle,#b49bff44,#7b5cff14 40%,transparent 65%);animation-duration:4s}
@@ -302,7 +306,7 @@ footer a{color:#ddd}
     </section>
   </section>
 
-  <footer>ETHEREAL STORY CONTROL AGENCY · CH<br>Music: “Piano Pack Vol.1” by <a href="https://dtchords.itch.io/piano-pack-vol1" target="_blank" rel="noopener noreferrer">DTChords</a>, licensed <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Station names added by the Void Library.<br>Ambience sounds from Pixabay (rain by DonRain, fire by Universfield, wind &amp; ethereal bell by freesound_community). Textures: Poly Haven &amp; ambientCG (CC0). 3D shelf ornaments: Fantasy Props MegaKit by Quaternius and House Plants by Tiny Treats / Isa Lousberg (CC0). Font: Cinzel (SIL Open Font License).<br><a href="https://katinavoid.carrd.co/">Return to the Ethereal Void</a></footer>
+  <footer>ETHEREAL STORY CONTROL AGENCY · CH<br>Music: “Piano Pack Vol.1” by <a href="https://dtchords.itch.io/piano-pack-vol1" target="_blank" rel="noopener noreferrer">DTChords</a>, licensed <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Station names added by the Void Library.<br>Ambience sounds from Pixabay (rain by DonRain, fire by Universfield, wind &amp; ethereal bell by freesound_community). Textures: Poly Haven &amp; ambientCG (CC0). Shelf ornaments drawn from the Fantasy Props MegaKit by Quaternius and House Plants by Tiny Treats / Isa Lousberg (CC0). Font: Cinzel (SIL Open Font License).<br><a href="https://katinavoid.carrd.co/">Return to the Ethereal Void</a></footer>
 </div>
 
 <dialog id="details" aria-label="Book details">
@@ -326,7 +330,6 @@ footer a{color:#ddd}
   </div>
 </dialog>
 
-<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.1.0/dist/model-viewer.min.js"></script>
 <script>
 /* ---------- BOOKS: edit this list when stories are ready ---------- */
 const BOOKS=[
@@ -345,20 +348,20 @@ const BOOKS=[
 ];
 
 /* little hand-drawn shelf ornaments */
-/* 3D shelf ornaments: Quaternius Fantasy Props + Tiny Treats House Plants (CC0) */
+/* shelf ornaments: flat pictures drawn from Quaternius Fantasy Props + Tiny Treats House Plants (CC0) models */
 const DECOR={
-  candelabra:{src:'models/candelabra.glb',c:'lit',w:112,h:164,orbit:'15deg 82deg'},
-  plant:{src:'models/plant.glb',c:'',w:116,h:152,orbit:'-20deg 80deg'},
-  stack:{src:'models/book-stack.glb',c:'',w:124,h:112,orbit:'-28deg 76deg'},
-  potion:{src:'models/potion.glb',c:'orb',w:86,h:128,orbit:'20deg 80deg',exp:1.5},
-  cacti:{src:'models/cacti.glb',c:'',w:112,h:88,orbit:'10deg 72deg'}
+  candelabra:{c:'lit',w:110},
+  plant:{c:'',w:104},
+  stack:{c:'',w:100},
+  potion:{c:'orb',w:78},
+  cacti:{c:'',w:84}
 };
 const decorEls={};
 function decor(name){
   if(decorEls[name])return decorEls[name];
   const o=DECOR[name],d=document.createElement('div');
-  d.className='decor '+o.c;d.setAttribute('aria-hidden','true');d.style.cssText=`--dw:${o.w}px;--dh:${o.h}px`;
-  d.innerHTML=`<model-viewer src="${o.src}" camera-orbit="${o.orbit} auto" bounds="tight" field-of-view="22deg" interaction-prompt="none" disable-tap environment-image="neutral" exposure="${o.exp||1.1}" loading="eager" shadow-intensity=".9" shadow-softness=".8"></model-viewer>`;
+  d.className='decor '+o.c;d.setAttribute('aria-hidden','true');d.style.cssText=`--dw:${o.w}px`;
+  d.innerHTML=`<img class="paint" src="decor/${name}.png" alt=""><img class="line" src="decor/${name}-line.png" alt="">`;
   return decorEls[name]=d;
 }
 /* where each ornament sits on each shelf: [name, slot] (slot = index among the books, or 'end') */
