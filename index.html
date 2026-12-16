@@ -113,7 +113,11 @@ h1 .crown{color:#d9bd84;text-shadow:0 0 14px #d9bd8488}
 
 /* ============ SHELF DECORATIONS ============ */
 .decor{position:relative;flex:0 0 auto;align-self:flex-end;display:flex;align-items:flex-end;justify-content:center;pointer-events:none}
-.decor img{display:block;width:calc(var(--dw)*var(--k,1));height:auto;filter:drop-shadow(2px 3px 3px #0009)}
+.decor img{position:relative;z-index:1;display:block;width:calc(var(--dw)*var(--k,1));height:auto;margin-bottom:-1px;filter:drop-shadow(2px 2px 2px #0008)}
+/* soft contact shadow so each ornament rests on the plank */
+.decor:after{content:"";position:absolute;left:8%;right:8%;bottom:-3px;height:8px;border-radius:50%;background:radial-gradient(ellipse at center,#000c,#0000 70%);z-index:0}
+#shelf[data-theme=black] .decor img{margin-bottom:-3px}
+#shelf[data-theme=black] .decor:after{background:radial-gradient(ellipse at center,#ffffff40,#fff0 70%)}
 .decor .line{display:none}
 #shelf[data-theme=black] .decor .paint{display:none}
 #shelf[data-theme=black] .decor .line{display:block;filter:drop-shadow(0 0 4px #ffffff70)}
@@ -352,9 +356,9 @@ const BOOKS=[
 const DECOR={
   candelabra:{f:'a',c:'lit',w:62,ew:40},
   plant:{f:'b',c:'orb',w:58,ew:88},
-  stack:{f:'c',c:'',w:100,ew:78},
-  potion:{f:'d',c:'',w:90,ew:80},
-  cacti:{f:'e',c:'',w:66,ew:74}
+  stack:{f:'c',c:'',w:70,ew:78},
+  potion:{f:'d',c:'',w:70,ew:80},
+  cacti:{f:'e',c:'',w:88,ew:86}
 };
 const decorEls={};
 function decor(name){
