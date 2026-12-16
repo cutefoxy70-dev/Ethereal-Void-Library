@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Void Library</title>
 <style>
+@font-face{font-family:'Cinzel';src:url(fonts/Cinzel-VariableFont_wght.ttf) format('truetype');font-weight:400 900;font-display:swap}
 /* ============ BASE — matches the Ethereal Void home page ============ */
 *{box-sizing:border-box}
 html{background:#07080b}
@@ -36,7 +37,7 @@ button,select{font:inherit;color:inherit}
 .panel:before{left:8px;top:8px;border-left:1px solid #aaa;border-top:1px solid #aaa}
 .panel:after{right:8px;bottom:8px;border-right:1px solid #aaa;border-bottom:1px solid #aaa}
 .eyebrow{font-size:10px;letter-spacing:.25em;color:#aaa;margin:0 0 12px}
-h1{font-size:clamp(26px,6.5vw,46px);line-height:1.05;letter-spacing:.14em;margin:0 0 10px;text-shadow:0 0 15px #777}
+h1{font-family:Cinzel,Georgia,serif;font-weight:700;font-size:clamp(26px,6.5vw,46px);line-height:1.05;letter-spacing:.14em;margin:0 0 10px;text-shadow:0 0 15px #777}
 h1 .crown{color:#d9bd84;text-shadow:0 0 14px #d9bd8488}
 .sub{font:italic 15px Georgia,serif;color:#d4d4d4;margin:0 0 18px}
 
@@ -87,11 +88,13 @@ h1 .crown{color:#d9bd84;text-shadow:0 0 14px #d9bd8488}
 /* ============ BOOKS ============ */
 .book{--w:118px;--ar:.68;position:relative;flex:0 1 var(--w);width:var(--w);min-width:0;aspect-ratio:var(--ar);
   display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:12px 6px 12px 14px;
-  border:0;border-radius:2px 6px 6px 2px;cursor:pointer;color:#f1dfb4;font-family:Georgia,serif;
+  border:0;border-radius:2px 6px 6px 2px;cursor:pointer;color:#f1dfb4;font-family:Cinzel,Georgia,serif;
   background:
     linear-gradient(90deg,#0009 0,#0004 6px,#ffffff1c 8px,transparent 11px,transparent 93%,#0005),
     radial-gradient(ellipse at 30% 20%,#ffffff1a,transparent 60%),
+    url(textures/leather.jpg) center/180px,
     var(--cover);
+  background-blend-mode:normal,normal,soft-light,normal;
   box-shadow:inset 0 0 0 2px #0003,inset 0 0 0 4px var(--trim,#bca474),inset 0 0 0 5px #0005,5px 4px 10px #000c;
   transform:rotate(var(--tilt,0deg));transform-origin:bottom center;transition:transform .25s ease,box-shadow .25s ease,filter .25s}
 /* spine bands */
@@ -124,9 +127,10 @@ dialog[open] .open-book{animation:open .35s ease-out}
   background:linear-gradient(90deg,#2a1810,#4a2c1c 48%,#1d110b 50%,#4a2c1c 52%,#2a1810);
   box-shadow:0 0 0 2px #b8995e,0 0 0 4px #1a0f09,0 25px 80px #000}
 .page{position:relative;min-height:340px;padding:34px 26px 26px;font-family:Georgia,serif;text-align:center;
-  background:linear-gradient(90deg,#d8c39b,#f0e2c2 12%,#efe0bf 88%,#cfb88f);}
+  background:linear-gradient(90deg,#d8c39bcc,#f0e2c299 12%,#efe0bf99 88%,#cfb88fcc),url(textures/paper.jpg) center/420px,#efe0bf;background-blend-mode:normal,multiply,normal}
+.page h2,.page .by,.page .eyebrow{font-family:Cinzel,Georgia,serif}
 .page.left{border-radius:4px 0 0 4px;box-shadow:inset -18px 0 22px -12px #0007}
-.page.right{border-radius:0 4px 4px 0;box-shadow:inset 18px 0 22px -12px #0007;background:linear-gradient(90deg,#cfb88f,#efe0bf 12%,#f0e2c2 88%,#d8c39b)}
+.page.right{border-radius:0 4px 4px 0;box-shadow:inset 18px 0 22px -12px #0007;background:linear-gradient(90deg,#cfb88fcc,#efe0bf99 12%,#f0e2c299 88%,#d8c39bcc),url(textures/paper.jpg) center/420px,#efe0bf;background-blend-mode:normal,multiply,normal}
 .page .emblem{font-size:46px;color:#8a6a35;margin:10px 0}
 .page h2{font-size:24px;letter-spacing:.12em;margin:8px 0 6px}
 .page .by{font-size:11px;letter-spacing:.25em;color:#6e5533}
@@ -138,7 +142,7 @@ dialog[open] .open-book{animation:open .35s ease-out}
 .book-tools{position:absolute;top:-48px;right:0;display:flex;gap:8px}
 .book-tools button{background:#181818;color:#fff;border:1px solid #aaa;border-radius:3px;padding:9px 13px;font:700 12px Arial,sans-serif;letter-spacing:.08em;cursor:pointer}
 .book-tools button:hover{background:#303137}
-dialog[data-dark=true] .page{background:#1d1e24;color:#e9e9ee}
+dialog[data-dark=true] .page{background:#1d1e24;color:#e9e9ee;background-blend-mode:normal}
 dialog[data-dark=true] .page .emblem,dialog[data-dark=true] .flourish{color:#c8b07a}
 dialog[data-dark=true] .page .by,dialog[data-dark=true] .page small,dialog[data-dark=true] .options span{color:#b9b9c4;border-color:#666}
 
@@ -150,7 +154,7 @@ dialog[data-dark=true] .page .by,dialog[data-dark=true] .page small,dialog[data-
 .radio svg.speaker{width:150px;height:90px;filter:drop-shadow(0 2px 3px #000)}
 .radio.playing svg.speaker{animation:thump 1s ease-in-out infinite}
 @keyframes thump{50%{transform:scale(1.03)}}
-.radio .label{margin:6px 0 8px;font-size:13px;letter-spacing:.1em}
+.radio .label{margin:6px 0 8px;font:600 13px Cinzel,Georgia,serif;letter-spacing:.1em}
 .dial{position:relative;height:38px;border:3px ridge #bfa16b;border-radius:5px;overflow:hidden;
   background:repeating-linear-gradient(90deg,transparent 0 12px,#6e502e 13px 14px),linear-gradient(#e8c98b,#a98449);
   color:#382512;display:flex;align-items:flex-end;justify-content:space-around;padding-bottom:2px;font:10px Georgia}
@@ -179,6 +183,16 @@ dialog[data-dark=true] .page .by,dialog[data-dark=true] .page small,dialog[data-
 .radio-feet{display:flex;justify-content:space-between;margin:0 15px -22px}
 .radio-feet i{width:32px;height:9px;background:#21150e;border-radius:0 0 5px 5px}
 
+/* ============ AMBIENCE ============ */
+.ambience{width:min(460px,100%);margin:20px auto 0;padding:18px 14px}
+.amb-row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:4px 0 12px}
+.amb{appearance:none;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:72px;padding:10px 8px;cursor:pointer;
+  background:#101115;border:1px solid #666;border-radius:4px;color:#ddd;font:700 9px Arial,sans-serif;letter-spacing:.15em;transition:background .2s,box-shadow .2s,border-color .2s}
+.amb span{font-size:20px;letter-spacing:0;line-height:1}
+.amb:hover{background:#24252b}
+.amb[aria-pressed=true]{border-color:#eee;background:#2a2b31;box-shadow:0 0 14px #ffffff33}
+.amb-vol{display:flex;align-items:center;justify-content:center;gap:8px;font-size:10px;letter-spacing:.2em;color:#aaa}
+.amb-vol input{width:140px;accent-color:#ddd}
 footer{font-size:10px;letter-spacing:.16em;color:#888;padding:18px 0 6px;line-height:2.2}
 footer a{color:#ddd}
 
@@ -259,9 +273,20 @@ footer a{color:#ddd}
       <audio id="audio" preload="none"></audio>
       <div class="radio-feet" aria-hidden="true"><i></i><i></i></div>
     </aside>
+    <section class="panel ambience" aria-label="Background ambience">
+      <p class="eyebrow">AMBIENCE · PLAYS WITH THE RADIO</p>
+      <div class="amb-row" role="group" aria-label="Choose a background sound">
+        <button class="amb" data-amb="" aria-pressed="true"><span>✕</span>SILENT</button>
+        <button class="amb" data-amb="rain" aria-pressed="false"><span>☂</span>RAIN</button>
+        <button class="amb" data-amb="fire" aria-pressed="false"><span>🜂</span>FIRE</button>
+        <button class="amb" data-amb="wind" aria-pressed="false"><span>≋</span>WIND</button>
+        <button class="amb" data-amb="ethereal" aria-pressed="false"><span>✧</span>ETHEREAL</button>
+      </div>
+      <label class="amb-vol">VOLUME <input id="ambVol" type="range" min="0" max="1" step="0.05" value="0.5"></label>
+    </section>
   </section>
 
-  <footer>ETHEREAL STORY CONTROL AGENCY · CH<br>Music: “Piano Pack Vol.1” by <a href="https://dtchords.itch.io/piano-pack-vol1" target="_blank" rel="noopener noreferrer">DTChords</a>, licensed <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Station names added by the Void Library.<br><a href="https://katinavoid.carrd.co/">Return to the Ethereal Void</a></footer>
+  <footer>ETHEREAL STORY CONTROL AGENCY · CH<br>Music: “Piano Pack Vol.1” by <a href="https://dtchords.itch.io/piano-pack-vol1" target="_blank" rel="noopener noreferrer">DTChords</a>, licensed <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Station names added by the Void Library.<br>Ambience sounds from Pixabay (rain by DonRain, fire by Universfield, wind &amp; ethereal bell by freesound_community). Textures: Poly Haven &amp; ambientCG (CC0). Font: Cinzel (SIL Open Font License).<br><a href="https://katinavoid.carrd.co/">Return to the Ethereal Void</a></footer>
 </div>
 
 <dialog id="details" aria-label="Book details">
@@ -319,7 +344,7 @@ function makeBook(b,i){
   el.style.cssText=`--cover:${b.cover};--w:${b.w}px;--ar:${b.ar};${b.trim?`--trim:${b.trim};`:''}${b.ribbon?`--ribbon:${b.ribbon};`:''}${b.tilt?`--tilt:${b.tilt}deg;`:''}`;
   el.innerHTML=`<span class="emblem">${b.emblem}</span><span class="rule"></span><strong>${b.title}</strong><small>ESCA</small>`;
   el.setAttribute('aria-label',`Coming soon, book ${i+1}`);
-  el.onclick=()=>{document.getElementById('dEmblem').textContent=b.emblem;details.showModal()};
+  el.onclick=()=>{document.getElementById('dEmblem').textContent=b.emblem;pageSound();details.showModal()};
   return el;
 }
 const bookEls=BOOKS.map(makeBook);
@@ -360,6 +385,9 @@ let saved='oak';try{const t=localStorage.getItem('void-theme');if(['oak','cherry
 setTheme(saved);
 
 /* book dialog */
+const pageSfx=new Audio('ambience/page.mp3');pageSfx.volume=.5;
+function pageSound(){try{pageSfx.currentTime=0;pageSfx.play().catch(()=>{})}catch(e){}}
+details.addEventListener('close',pageSound);
 document.getElementById('close').onclick=()=>details.close();
 document.getElementById('lamp').onclick=()=>details.dataset.dark=details.dataset.dark!=='true';
 details.addEventListener('click',e=>{if(e.target===details)details.close()});
@@ -403,6 +431,23 @@ function sync(){const on=!audio.paused;radio.classList.toggle('playing',on);stat
 audio.addEventListener('play',sync);audio.addEventListener('pause',sync);
 addEventListener('pagehide',()=>audio.pause());
 tune(0,false);
+
+/* ---------- AMBIENCE: one background sound at a time, separate from the radio ---------- */
+const ambButtons=[...document.querySelectorAll('.amb')],ambVol=document.getElementById('ambVol');
+const ambTracks={};let ambOn=null;
+function fade(a,to,ms,done){const from=a.volume,t0=performance.now();(function step(t){const k=Math.min(1,(t-t0)/ms);a.volume=from+(to-from)*k;k<1?requestAnimationFrame(step):done&&done()})(t0)}
+function setAmb(name){
+  ambButtons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.amb===name)));
+  if(ambOn){const old=ambOn;fade(old,0,800,()=>old.pause())}
+  ambOn=null;
+  if(!name)return;
+  const a=ambTracks[name]||(ambTracks[name]=Object.assign(new Audio('ambience/'+name+'.mp3'),{loop:true}));
+  a.volume=0;a.currentTime=0;a.play().then(()=>fade(a,Number(ambVol.value),1200)).catch(()=>{});
+  ambOn=a;
+}
+ambButtons.forEach(b=>b.onclick=()=>setAmb(b.dataset.amb));
+ambVol.oninput=()=>{if(ambOn)ambOn.volume=Number(ambVol.value)};
+addEventListener('pagehide',()=>{if(ambOn)ambOn.pause()});
 </script>
 </body>
 </html>
