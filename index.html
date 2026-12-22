@@ -85,6 +85,20 @@ h1 .crown{color:#d9bd84;text-shadow:0 0 14px #d9bd8488}
   background-size:auto,var(--size);border-bottom:3px solid #0009;box-shadow:0 8px 12px #0009;clip-path:polygon(2% 0,98% 0,100% 30%,100% 100%,0 100%,0 30%)}
 #shelf[data-theme=black] .shelf-plank{background:#000;border:1px solid #fff;clip-path:none;box-shadow:0 0 8px #fffb,inset 0 0 4px #fff5;border-radius:2px}
 
+/* four compartments, one per universe */
+#books{display:grid;grid-template-columns:1fr 1fr;column-gap:14px}
+.compartment{position:relative;min-width:0}
+.compartment .shelf-row{gap:clamp(5px,1.2vw,14px);padding-left:clamp(6px,1.6vw,18px);padding-right:clamp(6px,1.6vw,18px)}
+.compartment .book{--w:104px}
+.shelf-plank{display:flex;align-items:center;justify-content:center}
+.plate{position:absolute;z-index:3;left:50%;bottom:9px;transform:translateX(-50%);padding:2px 12px 3px;font:700 10px/1.2 Cinzel,Georgia,serif;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap;
+  color:#2a1a0c;background:linear-gradient(#f3dca2,#c19a5b 55%,#a37a3e);border-radius:2px;box-shadow:0 1px 0 #fff6 inset,0 2px 4px #000a}
+.plate:before,.plate:after{content:"";display:inline-block;width:3px;height:3px;border-radius:50%;background:#6b4a22;vertical-align:middle;margin:0 8px 2px 0}
+.plate:after{margin:0 0 2px 8px}
+#shelf[data-theme=black] .plate{background:#000;color:#fff;border:1px solid #fff;box-shadow:0 0 6px #fff8}
+#shelf[data-theme=black] .plate:before,#shelf[data-theme=black] .plate:after{background:#fff}
+#shelf[data-theme=cosmic] .plate{background:linear-gradient(#e6e2ff,#a99be0 55%,#7b6cc0);color:#1d1540}
+
 /* Dust in the lamplight */
 .dust{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
 
@@ -225,6 +239,9 @@ footer a{color:#ddd}
   .decor{--k:.8}
   .decor.vail{--k:.56}
   .shelf-plank{height:22px;margin-left:-4px;margin-right:-4px}
+  #books{grid-template-columns:1fr}
+  .compartment .book{--w:96px}
+  .plate{font-size:9px;bottom:7px}
   .open-book{grid-template-columns:1fr}
   .page.left{border-radius:4px 4px 0 0;min-height:0;box-shadow:inset 0 -14px 18px -12px #0007}
   .page.right{border-radius:0 0 4px 4px;min-height:0;box-shadow:inset 0 14px 18px -12px #0007}
@@ -373,10 +390,13 @@ function decor(name){
   return decorEls[name]=d;
 }
 /* where each ornament sits on each shelf: [name, slot] (slot = index among the books, or 'end') */
-const LAYOUT={
-  6:[[['candelabra',0],['vail',3],['plant','end']],[['stack',0],['potion',3],['cacti','end']]],
-  3:[[['vail','end']],[['plant',0]],[['potion',2]],[['candelabra','end']]]
-};
+/* the bookcase has one compartment per universe: [ornament, slot] lists for wide screens and for phones */
+const UNIVERSES=[
+  {name:'Highlight',wide:[['candelabra',0],['plant','end']],phone:[['candelabra','end']]},
+  {name:'Wondermere',wide:[['stack',0],['potion','end']],phone:[['potion',0]]},
+  {name:'Red Glitter',wide:[['vail','end']],phone:[['vail','end']]},
+  {name:'Kat in a Void',wide:[['cacti','end']],phone:[['cacti','end']]}
+];
 
 const shelf=document.getElementById('shelf'),booksEl=document.getElementById('books'),details=document.getElementById('details');
 
@@ -391,20 +411,23 @@ function makeBook(b,i){
 }
 const bookEls=BOOKS.map(makeBook);
 
-let lastCols=0;
+let lastMode='';
 function arrange(){
-  const cols=innerWidth<=700?3:6;
-  if(cols===lastCols)return;lastCols=cols;
+  const mode=innerWidth<=700?'phone':'wide';
+  if(mode===lastMode)return;lastMode=mode;
   booksEl.replaceChildren();
-  for(let i=0,r=0;i<bookEls.length;i+=cols,r++){
+  const per=Math.ceil(bookEls.length/UNIVERSES.length);
+  UNIVERSES.forEach((u,n)=>{
+    const sec=document.createElement('section');sec.className='compartment';sec.setAttribute('aria-label',u.name+' universe');
     const row=document.createElement('div');row.className='shelf-row';
-    const items=bookEls.slice(i,i+cols);
-    const spots=(LAYOUT[cols][r]||[]).slice().sort((x,y)=>(y[1]==='end'?99:y[1])-(x[1]==='end'?99:x[1]));
+    const items=bookEls.slice(n*per,n*per+per);
+    const spots=u[mode].slice().sort((x,y)=>(y[1]==='end'?99:y[1])-(x[1]==='end'?99:x[1]));
     for(const [name,pos] of spots)items.splice(pos==='end'?items.length:pos,0,decor(name));
     row.append(...items);
-    const plank=document.createElement('div');plank.className='shelf-plank';plank.setAttribute('aria-hidden','true');
-    booksEl.append(row,plank);
-  }
+    const plank=document.createElement('div');plank.className='shelf-plank';
+    const plate=document.createElement('span');plate.className='plate';plate.textContent=u.name;
+    sec.append(row,plank,plate);booksEl.append(sec);
+  });
 }
 arrange();addEventListener('resize',arrange);
 
