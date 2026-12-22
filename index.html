@@ -85,19 +85,51 @@ h1 .crown{color:#d9bd84;text-shadow:0 0 14px #d9bd8488}
   background-size:auto,var(--size);border-bottom:3px solid #0009;box-shadow:0 8px 12px #0009;clip-path:polygon(2% 0,98% 0,100% 30%,100% 100%,0 100%,0 30%)}
 #shelf[data-theme=black] .shelf-plank{background:#000;border:1px solid #fff;clip-path:none;box-shadow:0 0 8px #fffb,inset 0 0 4px #fff5;border-radius:2px}
 
-/* four compartments, one per universe */
-#books{display:grid;grid-template-columns:1fr 1fr;column-gap:14px}
-.compartment{position:relative;min-width:0}
-.compartment .shelf-row{gap:clamp(5px,1.2vw,14px);padding-left:clamp(6px,1.6vw,18px);padding-right:clamp(6px,1.6vw,18px)}
-.compartment .book{--w:104px}
-.shelf-plank{display:flex;align-items:center;justify-content:center}
-.plate{position:absolute;z-index:3;left:50%;bottom:9px;transform:translateX(-50%);padding:2px 12px 3px;font:700 10px/1.2 Cinzel,Georgia,serif;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap;
-  color:#2a1a0c;background:linear-gradient(#f3dca2,#c19a5b 55%,#a37a3e);border-radius:2px;box-shadow:0 1px 0 #fff6 inset,0 2px 4px #000a}
-.plate:before,.plate:after{content:"";display:inline-block;width:3px;height:3px;border-radius:50%;background:#6b4a22;vertical-align:middle;margin:0 8px 2px 0}
-.plate:after{margin:0 0 2px 8px}
-#shelf[data-theme=black] .plate{background:#000;color:#fff;border:1px solid #fff;box-shadow:0 0 6px #fff8}
-#shelf[data-theme=black] .plate:before,#shelf[data-theme=black] .plate:after{background:#fff}
-#shelf[data-theme=cosmic] .plate{background:linear-gradient(#e6e2ff,#a99be0 55%,#7b6cc0);color:#1d1540}
+/* ============ UNIVERSE TABS ============ */
+.tabs{position:relative;z-index:6;display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin:4px 0 6px}
+.tab{appearance:none;cursor:pointer;padding:10px 16px 9px;background:#101115;border:1px solid #555;border-bottom-color:#777;border-radius:6px 6px 2px 2px;
+  font:700 11px Cinzel,Georgia,serif;letter-spacing:.2em;text-transform:uppercase;color:#aaa;transition:background .2s,color .2s,box-shadow .2s,border-color .2s}
+.tab:hover{background:#24252b;color:#eee}
+.tab[aria-selected=true]{color:#f3e2b5;border-color:#d9bd84;background:linear-gradient(#2a2418,#14120d);box-shadow:0 0 14px #d9bd8433,inset 0 -2px 0 #d9bd84}
+.tab:focus-visible{outline:1px solid #fff;outline-offset:2px}
+.universe-intro{font:italic 15px Georgia,serif;color:#cfc6b4;text-shadow:0 0 4px #000,0 0 10px #000,0 0 16px #000;margin:0 0 -64px;min-height:1.4em;position:relative;z-index:5}
+.book strong{font-size:clamp(8px,1.1vw,12px)!important;line-height:1.2;letter-spacing:.02em!important;overflow-wrap:normal;hyphens:manual;padding:0 1px}
+.book.someday{filter:saturate(.55) brightness(.85)}
+.book.someday small{opacity:.7}
+.page .note{margin:-6px 0 8px;font-size:12px;opacity:.7;font-style:italic}
+.page .blurb{font:italic 15.5px/1.6 Georgia,serif}
+
+/* ============ ROAD MAP: a sketch that fades into blank space ============ */
+.roadmap{position:relative;margin:34px auto 6px;max-width:900px;padding:26px 14px 0;color:#d8dbe3;
+  background:radial-gradient(1px 1px at 20% 30%,#fff8 50%,transparent),radial-gradient(1px 1px at 70% 18%,#fff6 50%,transparent),radial-gradient(1.5px 1.5px at 85% 60%,#fff5 50%,transparent),radial-gradient(1px 1px at 35% 75%,#fff5 50%,transparent);
+  background-size:230px 210px,310px 260px,270px 300px,190px 240px;
+  -webkit-mask:linear-gradient(#000 0,#000 45%,#0008 72%,transparent 96%);mask:linear-gradient(#000 0,#000 45%,#0008 72%,transparent 96%)}
+.roadmap h2{font:700 clamp(22px,4.6vw,34px) Cinzel,Georgia,serif;letter-spacing:.2em;margin:0 0 6px;color:#e9ebf1;text-shadow:0 0 12px #fff4}
+.roadmap .lead{font:italic 15px Georgia,serif;color:#b9bcc6;margin:0 0 26px}
+.pencil-line{filter:url(#pencil)}
+.road{position:relative;list-style:none;margin:0 auto;padding:0 0 120px;max-width:820px}
+.road:before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:2px dashed #c9ccd666;filter:url(#pencil)}
+.road li{position:relative;width:50%;padding:0 34px 26px;box-sizing:border-box;text-align:left;opacity:calc(1 - var(--i) * .075)}
+.road li:nth-child(odd){margin-left:0;text-align:right}
+.road li:nth-child(even){margin-left:50%}
+.road li:after{content:"";position:absolute;top:18px;width:13px;height:13px;border:1.5px solid #dfe2ea;border-radius:50%;background:#07080b;filter:url(#pencil)}
+.road li:nth-child(odd):after{right:-8px}.road li:nth-child(even):after{left:-8px}
+.card{position:relative;display:block;padding:14px 16px 13px;
+  background:repeating-linear-gradient(-35deg,#ffffff07 0 2px,transparent 2px 9px)}
+.card:before,.card:after{content:"";position:absolute;inset:0;border:1.5px solid #d6d9e299;border-radius:3px;filter:url(#pencil);pointer-events:none}
+.card:after{inset:3px -3px -2px 2px;border-color:#d6d9e244;transform:rotate(-.6deg)}
+.card b{display:block;font:700 13.5px/1.3 Cinzel,Georgia,serif;letter-spacing:.06em;color:#f0f1f5}
+.card p{margin:6px 0 8px;font:italic 14px/1.5 Georgia,serif;color:#c3c6cf}
+.chip{display:inline-block;padding:2px 9px;font:700 9px Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#c9ccd6;border:1px dashed #c9ccd688;border-radius:10px}
+.road li.blank .card{color:#9a9eab;font:italic 14px Georgia,serif;text-align:center;padding:22px}
+.road li.blank .card b{font-size:22px;color:#9a9eab}
+@media(max-width:700px){
+  .road:before{left:14px}
+  .road li,.road li:nth-child(odd),.road li:nth-child(even){width:100%;margin-left:0;text-align:left;padding:0 0 22px 40px}
+  .road li:nth-child(odd):after,.road li:nth-child(even):after{left:8px;right:auto}
+  .tab{padding:9px 10px 8px;letter-spacing:.12em;font-size:10px}
+  .universe-intro{margin-bottom:-56px;font-size:13.5px;padding:0 10px}
+}
 
 /* Dust in the lamplight */
 .dust{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
@@ -239,9 +271,6 @@ footer a{color:#ddd}
   .decor{--k:.8}
   .decor.vail{--k:.56}
   .shelf-plank{height:22px;margin-left:-4px;margin-right:-4px}
-  #books{grid-template-columns:1fr}
-  .compartment .book{--w:96px}
-  .plate{font-size:9px;bottom:7px}
   .open-book{grid-template-columns:1fr}
   .page.left{border-radius:4px 4px 0 0;min-height:0;box-shadow:inset 0 -14px 18px -12px #0007}
   .page.right{border-radius:0 0 4px 4px;min-height:0;box-shadow:inset 0 14px 18px -12px #0007}
@@ -277,6 +306,8 @@ footer a{color:#ddd}
     </div>
   </header>
 
+  <nav class="tabs" id="tabs" role="tablist" aria-label="Universes"></nav>
+  <p class="universe-intro" id="uIntro" aria-live="polite"></p>
   <section class="room" aria-label="Bookshelf">
     <div class="lamp" aria-hidden="true">
       <svg viewBox="0 0 110 100">
@@ -296,6 +327,24 @@ footer a{color:#ddd}
     <canvas class="dust" id="dust" aria-hidden="true"></canvas>
   </section>
 
+
+  <section class="roadmap" aria-labelledby="rmTitle">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="pencil"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter></svg>
+    <p class="eyebrow">STILL BEING WRITTEN</p>
+    <h2 id="rmTitle">THE ROAD MAP</h2>
+    <p class="lead">Worlds still to be revealed. The further the road goes, the less of it is drawn.</p>
+    <ol class="road">
+      <li style="--i:0"><div class="card"><b>Endless Hotel</b><p>Washed-up TV host Lyle Beige plays the elevator game, and now the floors never end.</p><span class="chip">Planned</span></div></li>
+      <li style="--i:1"><div class="card"><b>The Hospital, the Anomalies, and Me</b><p>The night staff are ordinary people. Nobody suspects the check-in cat.</p><span class="chip">Planned</span></div></li>
+      <li style="--i:2"><div class="card"><b>The killer toon story</b><p>A man finds a real cartoon in his world. But here, the anvil doesn’t bounce back.</p><span class="chip">Title to come</span></div></li>
+      <li style="--i:3"><div class="card"><b>The Cat and the Curse of the Scarlet Crown</b><p>Shadow, a stray who never wants to be alone, makes one wish on a cruel crimson crown.</p><span class="chip">Planned</span></div></li>
+      <li style="--i:4"><div class="card"><b>The Stars and the Forgotten Song</b><p>A story about Nox, the Dreamer.</p><span class="chip">Early idea</span></div></li>
+      <li style="--i:5"><div class="card"><b>No Tears at the Funeral</b><p>A small shadowy cat cries the tears a grieving man can’t.</p><span class="chip">Planned</span></div></li>
+      <li style="--i:6"><div class="card"><b>Shadee’s story</b><p>Shadee knows he’s a cheap copy, and the narrator never lets him forget it.</p><span class="chip">Title to come</span></div></li>
+      <li style="--i:7"><div class="card"><b>Mara Voss’s story</b><p>A soldier of the Radioactive Cog becomes something more.</p><span class="chip">Early idea</span></div></li>
+      <li class="blank" style="--i:8"><div class="card"><b>?</b>More worlds, still unwritten…</div></li>
+    </ol>
+  </section>
 
   <section class="radio-zone">
     <aside class="radio" id="radio" aria-label="Library radio">
@@ -340,33 +389,33 @@ footer a{color:#ddd}
     <div class="page left">
       <div class="emblem" id="dEmblem">♛</div>
       <h2 id="dTitle">COMING SOON</h2>
-      <p class="by">ESCA · ETHEREAL VOID</p>
+      <p class="by" id="dBy">ESCA · ETHEREAL VOID</p><p class="note" id="dNote"></p>
       <div class="flourish">✦ ✦ ✦</div>
-      <p><i>The characters have yet to take the stage, and their story has yet to be told.</i></p>
+      <p class="blurb" id="dBlurb"></p>
     </div>
     <div class="page right">
       <p class="eyebrow" style="color:inherit;opacity:.7">THIS VOLUME</p>
       <div class="options"><span>Buy a Copy</span><span>Pay What You Want</span><span>Read for Free</span></div>
-      <small>Available when this story is published.</small>
+      <small id="dAvail">Available when this story is published.</small>
     </div>
   </div>
 </dialog>
 
 <script>
-/* ---------- BOOKS: edit this list when stories are ready ---------- */
-const BOOKS=[
-  {title:'COMING<br>SOON',cover:'#443333',emblem:'♛',w:118,ar:.68},
-  {title:'COMING<br>SOON',cover:'#283d43',emblem:'☾',w:104,ar:.62,trim:'#c9d3d8',ribbon:'#2c4a7a'},
-  {title:'COMING<br>SOON',cover:'#45432c',emblem:'✦',w:126,ar:.74},
-  {title:'COMING<br>SOON',cover:'#36304b',emblem:'🜲',w:112,ar:.66,trim:'#cfc2ef',ribbon:'#5b3f8c',tilt:-4},
-  {title:'COMING<br>SOON',cover:'#593a2e',emblem:'♛',w:120,ar:.7},
-  {title:'COMING<br>SOON',cover:'#303b32',emblem:'❦',w:100,ar:.6,ribbon:'#2f5a35'},
-  {title:'COMING<br>SOON',cover:'#1c1d24',emblem:'✧',w:114,ar:.67,trim:'#d9d9e0',ribbon:'#777'},
-  {title:'COMING<br>SOON',cover:'#4b2230',emblem:'☾',w:124,ar:.72,tilt:3},
-  {title:'COMING<br>SOON',cover:'#26384a',emblem:'♛',w:106,ar:.63,trim:'#c9d3d8',ribbon:'#8b1d24'},
-  {title:'COMING<br>SOON',cover:'#3d3524',emblem:'✦',w:118,ar:.69},
-  {title:'COMING<br>SOON',cover:'#2f2541',emblem:'🜲',w:110,ar:.65,trim:'#cfc2ef'},
-  {title:'COMING<br>SOON',cover:'#433a33',emblem:'❦',w:122,ar:.71,ribbon:'#2f5a35'}
+/* ---------- book cover looks, used in turn (the stories themselves are in UNIVERSES below) ---------- */
+const STYLES=[
+  {cover:'#443333',emblem:'♛',w:118,ar:.68},
+  {cover:'#283d43',emblem:'☾',w:104,ar:.62,trim:'#c9d3d8',ribbon:'#2c4a7a'},
+  {cover:'#45432c',emblem:'✦',w:126,ar:.74},
+  {cover:'#36304b',emblem:'🜲',w:112,ar:.66,trim:'#cfc2ef',ribbon:'#5b3f8c',tilt:-4},
+  {cover:'#593a2e',emblem:'♛',w:120,ar:.7},
+  {cover:'#303b32',emblem:'❦',w:100,ar:.6,ribbon:'#2f5a35'},
+  {cover:'#1c1d24',emblem:'✧',w:114,ar:.67,trim:'#d9d9e0',ribbon:'#777'},
+  {cover:'#4b2230',emblem:'☾',w:124,ar:.72,tilt:3},
+  {cover:'#26384a',emblem:'♛',w:106,ar:.63,trim:'#c9d3d8',ribbon:'#8b1d24'},
+  {cover:'#3d3524',emblem:'✦',w:118,ar:.69},
+  {cover:'#2f2541',emblem:'🜲',w:110,ar:.65,trim:'#cfc2ef'},
+  {cover:'#433a33',emblem:'❦',w:122,ar:.71,ribbon:'#2f5a35'}
 ];
 
 /* little hand-drawn shelf ornaments */
@@ -390,46 +439,249 @@ function decor(name){
   return decorEls[name]=d;
 }
 /* where each ornament sits on each shelf: [name, slot] (slot = index among the books, or 'end') */
-/* the bookcase has one compartment per universe: [ornament, slot] lists for wide screens and for phones */
+/* ---------- STORIES: one tab per universe; edit titles and blurbs here ---------- */
+/* ornaments: [name, shelf row, slot] for wide screens and for phones */
 const UNIVERSES=[
-  {name:'Highlight',wide:[['candelabra',0],['plant','end']],phone:[['candelabra','end']]},
-  {name:'Wondermere',wide:[['stack',0],['potion','end']],phone:[['potion',0]]},
-  {name:'Red Glitter',wide:[['vail','end']],phone:[['vail','end']]},
-  {name:'Kat in a Void',wide:[['cacti','end']],phone:[['cacti','end']]}
+  {
+   "name": "Hushlight",
+   "intro": "A world like ours, where magic hides in the quiet places.",
+   "books": [
+    {
+     "t": "Where the Road Meets the Sea",
+     "blurb": "Every traveler walks the Road alone, or so they think. Beside them walks a small pale cat in a black crown who cannot lie and never hurries. A quiet story about endings, and the company we keep on the way to them."
+    },
+    {
+     "t": "The Girl and Her Fox",
+     "blurb": "In the little town of Fernbrook, a girl spends weeks earning the trust of a wild fox who barely speaks. When she crowns him with a paper crown, something in him starts to remember. A heartwarming adventure about lost homes, found families and the crowns that truly matter."
+    },
+    {
+     "t": "In the Pines",
+     "blurb": "A silent girl in a yellow raincoat and a fox mask follows a turquoise light into the trees. The forest goes on forever, and it is full of things left behind by those who came before. A haunting story inspired by the old folk song."
+    },
+    {
+     "t": "Looping Rooms",
+     "blurb": "Sky never meant to fall into the endless yellow rooms. To get home, she’ll have to spot what’s wrong, trust a tired gray cat named Gray, and face what she’s been running from. Spot the anomaly. Don’t look back."
+    },
+    {
+     "t": "Didn’t I Kill You?",
+     "blurb": "Frank is a forgettable grocery clerk with a terrible hobby. There’s just one problem: his victims keep showing up for work. A darkly funny small-town mystery about death that won’t stick."
+    },
+    {
+     "t": "Dead Man’s Coin",
+     "blurb": "A museum worker realizes the old coin in his hands is the real thing: a one-use miracle from Death itself. Who can he trust, and what is it worth? A quiet, tense story about fear, choices and what really matters, while the radio murmurs of trouble far away."
+    },
+    {
+     "t": "The Beast and the Bot",
+     "blurb": "In the ruins of a war that never ended, a hunted creature who wants to be left alone finds a little robot who insists she’s alive. Everyone wants what she remembers. He just wants her safe."
+    },
+    {
+     "t": "Untitled healer book",
+     "blurb": "After the end of the world, one survivor sets out to help it grow back.",
+     "soon": true
+    },
+    {
+     "t": "Somewhere to Die",
+     "blurb": "The world has moved on. Plants have swallowed the cities, and the Mad still roam. One woman who’d rather be alone, and a spoiled cat named Majesty, look for somewhere to keep going."
+    }
+   ],
+   "wide": [
+    [
+     "candelabra",
+     0,
+     0
+    ],
+    [
+     "plant",
+     1,
+     "end"
+    ]
+   ],
+   "phone": [
+    [
+     "candelabra",
+     0,
+     "end"
+    ],
+    [
+     "plant",
+     2,
+     0
+    ]
+   ]
+  },
+  {
+   "name": "Wondermere",
+   "intro": "A strange world of everyday folks, where real magic is rare.",
+   "books": [
+    {
+     "t": "To Die For!",
+     "blurb": "Step right up! Win the game and the Ringmaster grants you a real wish. The contestants signed up gladly. Nobody read the fine print. A deadly circus game show hosted by the charming, terrifying Vail Montenegro."
+    },
+    {
+     "t": "Kindly Evil",
+     "blurb": "Daisy Montenegro has big evil plans and a brilliant engineer to build them: her cat, King. Villainy runs in the family."
+    }
+   ],
+   "wide": [
+    [
+     "stack",
+     0,
+     0
+    ],
+    [
+     "vail",
+     0,
+     "end"
+    ]
+   ],
+   "phone": [
+    [
+     "stack",
+     0,
+     0
+    ],
+    [
+     "vail",
+     0,
+     "end"
+    ]
+   ]
+  },
+  {
+   "name": "Red Glitter",
+   "intro": "Two eras, one crystal.",
+   "books": [
+    {
+     "t": "Fallen Heroes",
+     "blurb": "Five heroes set out to save the world, and for a while, it looks like they will. Then one of them learns the truth: they’re characters in a story, and someone is writing every move. A hero’s tale that doesn’t end the way heroes’ tales should."
+    },
+    {
+     "t": "RED GLITTER",
+     "blurb": "Something glitters red in Bah, and no one knows where it came from. Some mysteries are older than the town itself."
+    }
+   ],
+   "wide": [
+    [
+     "potion",
+     0,
+     "end"
+    ]
+   ],
+   "phone": [
+    [
+     "potion",
+     0,
+     "end"
+    ]
+   ]
+  },
+  {
+   "name": "Kat in a Void",
+   "intro": "Where the crowns began.",
+   "books": [
+    {
+     "t": "The Cult of the Red Flag",
+     "blurb": "Shady is a small Kat with a big heart, and the people he loves are in danger. So he finds a crown that grants any wish, for a price. One wish. What could go wrong?"
+    },
+    {
+     "t": "The Crystal Shield",
+     "blurb": "Kammy is a pampered princess who can learn any magic. When her kingdom turns toward a forbidden spell, she must decide what kind of princess she wants to be."
+    },
+    {
+     "t": "The Radioactive Cog",
+     "blurb": "Ash was grown in a lab, and he’s the brightest mind his cold, ruthless home has ever made. But some things he builds shouldn’t exist."
+    },
+    {
+     "t": "The Equilibrium",
+     "blurb": "Skippy Gears is a one-eyed wanderer who puts money first and charms everyone he meets. Then he finds a crown that talks back.",
+     "note": "working title"
+    },
+    {
+     "t": "Kat in a Void",
+     "blurb": "The world is gone. In the void, three strangers with three secrets have only each other."
+    },
+    {
+     "t": "The Edge",
+     "blurb": "The end of the road, and what lies past it.",
+     "soon": true,
+     "note": "title not final"
+    }
+   ],
+   "wide": [
+    [
+     "cacti",
+     1,
+     "end"
+    ]
+   ],
+   "phone": [
+    [
+     "cacti",
+     1,
+     "end"
+    ]
+   ]
+  }
 ];
 
 const shelf=document.getElementById('shelf'),booksEl=document.getElementById('books'),details=document.getElementById('details');
 
-function makeBook(b,i){
+const esc=t=>t.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let styleN=0;
+function makeBook(b,u){
+  const st=STYLES[styleN++%STYLES.length];
   const el=document.createElement('button');
-  el.className='book';el.type='button';
-  el.style.cssText=`--cover:${b.cover};--w:${b.w}px;--ar:${b.ar};${b.trim?`--trim:${b.trim};`:''}${b.ribbon?`--ribbon:${b.ribbon};`:''}${b.tilt?`--tilt:${b.tilt}deg;`:''}`;
-  el.innerHTML=`<span class="emblem">${b.emblem}</span><span class="rule"></span><strong>${b.title}</strong><small>ESCA</small>`;
-  el.setAttribute('aria-label',`Coming soon, book ${i+1}`);
-  el.onclick=()=>{document.getElementById('dEmblem').textContent=b.emblem;pageSound();details.showModal()};
+  el.className='book'+(b.soon?' someday':'');el.type='button';
+  el.style.cssText=`--cover:${st.cover};--w:${st.w}px;--ar:${st.ar};${st.trim?`--trim:${st.trim};`:''}${st.ribbon?`--ribbon:${st.ribbon};`:''}${st.tilt?`--tilt:${st.tilt}deg;`:''}`;
+  el.innerHTML=`<span class="emblem">${st.emblem}</span><span class="rule"></span><strong>${esc(b.t)}</strong><small>${b.soon?'SOMEDAY':'ESCA'}</small>`;
+  el.setAttribute('aria-label',`${b.t}, ${u.name}`);
+  el.onclick=()=>{
+    document.getElementById('dEmblem').textContent=st.emblem;
+    document.getElementById('dTitle').textContent=b.t;
+    document.getElementById('dBy').textContent=u.name.toUpperCase()+' · ESCA';
+    document.getElementById('dNote').textContent=b.note?`(${b.note})`:'';
+    document.getElementById('dBlurb').textContent=b.blurb;
+    document.getElementById('dAvail').textContent=b.soon?'Coming someday.':'Available when this story is published.';
+    pageSound();details.showModal()};
   return el;
 }
-const bookEls=BOOKS.map(makeBook);
+UNIVERSES.forEach(u=>u.els=u.books.map(b=>makeBook(b,u)));
+
+/* tabs */
+const tabsEl=document.getElementById('tabs'),introEl=document.getElementById('uIntro');
+let current=0;try{const t=+localStorage.getItem('void-tab');if(UNIVERSES[t])current=t}catch(e){}
+const tabBtns=UNIVERSES.map((u,n)=>{
+  const b=document.createElement('button');b.type='button';b.className='tab';b.id='tab-'+n;b.setAttribute('role','tab');b.setAttribute('aria-controls','books');b.textContent=u.name;
+  b.onclick=()=>selectTab(n,true);
+  b.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const k=(n+(e.key==='ArrowRight'?1:UNIVERSES.length-1))%UNIVERSES.length;selectTab(k,true);tabBtns[k].focus()}};
+  tabsEl.append(b);return b;
+});
+function selectTab(n,user){
+  current=n;
+  tabBtns.forEach((b,k)=>{b.setAttribute('aria-selected',String(k===n));b.tabIndex=k===n?0:-1});
+  booksEl.setAttribute('aria-labelledby','tab-'+n);
+  introEl.textContent=UNIVERSES[n].intro;
+  if(user){try{localStorage.setItem('void-tab',n)}catch(e){};if(typeof pageSound==='function')pageSound()}
+  lastMode='';arrange();
+}
 
 let lastMode='';
 function arrange(){
   const mode=innerWidth<=700?'phone':'wide';
   if(mode===lastMode)return;lastMode=mode;
+  const u=UNIVERSES[current],max=mode==='phone'?3:5;
+  const rows=Math.max(1,Math.ceil(u.els.length/max)),per=Math.ceil(u.els.length/rows);
   booksEl.replaceChildren();
-  const per=Math.ceil(bookEls.length/UNIVERSES.length);
-  UNIVERSES.forEach((u,n)=>{
-    const sec=document.createElement('section');sec.className='compartment';sec.setAttribute('aria-label',u.name+' universe');
-    const row=document.createElement('div');row.className='shelf-row';
-    const items=bookEls.slice(n*per,n*per+per);
-    const spots=u[mode].slice().sort((x,y)=>(y[1]==='end'?99:y[1])-(x[1]==='end'?99:x[1]));
-    for(const [name,pos] of spots)items.splice(pos==='end'?items.length:pos,0,decor(name));
-    row.append(...items);
-    const plank=document.createElement('div');plank.className='shelf-plank';
-    const plate=document.createElement('span');plate.className='plate';plate.textContent=u.name;
-    sec.append(row,plank,plate);booksEl.append(sec);
-  });
+  for(let r=0;r<rows;r++){
+    const items=u.els.slice(r*per,r*per+per);
+    const spots=u[mode].filter(d=>d[1]===r).sort((x,y)=>(y[2]==='end'?99:y[2])-(x[2]==='end'?99:x[2]));
+    for(const [name,,pos] of spots)items.splice(pos==='end'?items.length:pos,0,decor(name));
+    const row=document.createElement('div');row.className='shelf-row';row.append(...items);
+    const plank=document.createElement('div');plank.className='shelf-plank';plank.setAttribute('aria-hidden','true');
+    booksEl.append(row,plank);
+  }
 }
-arrange();addEventListener('resize',arrange);
+selectTab(current,false);addEventListener('resize',arrange);
 
 /* dust motes: float everywhere, but only sparkle inside the lamp's beam */
 {
